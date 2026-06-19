@@ -1,5 +1,6 @@
 import datetime
 from typing import List, Optional
+from collections import Counter
 
 
 class FoodItem:
@@ -87,5 +88,14 @@ if __name__ == "__main__":
     order = Transaction(customer=customer)
     order.add_item(burger)
     order.add_item(soda)
+    order.add_item(soda)
+
+    # Print order summary: items with quantities and per-item price
+    print("\nOrder Items:")
+    counts = Counter([item.name for item in order.items])
+    for name, qty in counts.items():
+        # find the first matching item's price
+        price = next(item.price for item in order.items if item.name == name)
+        print(f" - {name} x{qty} @ ${price:.2f} each")
 
     print(f"\nOrder Total: ${order.compute_total():.2f}")
